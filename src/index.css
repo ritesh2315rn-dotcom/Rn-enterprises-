@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #0a1828;
+  --color-navy-900: #10243a;
+  --color-navy-800: #183b5c;
+  --color-navy-700: #224d76;
+  --color-gold-500: #c7a45b;
+  --color-gold-600: #b28c40;
+  --color-gold-100: #f4ead2;
+  --color-gold-50: #fbf7ed;
+  --color-canvas: #f3f6f9;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #f3f6f9;
+    color: #10243a;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom scrollbar for desktop tables & modals */
+.rn-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.rn-scroll::-webkit-scrollbar-track {
+  background: #edf1f5;
+  border-radius: 9999px;
+}
+.rn-scroll::-webkit-scrollbar-thumb {
+  background: #c1ccd8;
+  border-radius: 9999px;
+}
+.rn-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a5b8;
+}
+
+/* Print Layout Rules for A4 PDF Export (Invoice & Material Sheet) */
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #10243a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide all non-printable UI chrome, editor panels, topbar, action bars, modals */
+  .no-print,
+  header,
+  nav,
+  .editor-panel,
+  .action-toolbar,
+  .modal-backdrop,
+  .mobile-bottom-bar,
+  .toast-banner {
+    display: none !important;
+  }
+
+  /* By default when printing invoice, hide material print sheet unless body has print-mode-material */
+  body.print-mode-invoice .print-sheet-mat {
+    display: none !important;
+  }
+  body.print-mode-invoice .print-sheet-invoice {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  body.print-mode-material .print-sheet-invoice,
+  body.print-mode-material .workspace-grid {
+    display: none !important;
+  }
+  body.print-mode-material .print-sheet-mat {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

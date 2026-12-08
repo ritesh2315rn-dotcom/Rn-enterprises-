@@ -1,0 +1,6 @@
+{
+  "name": "RN Enterprises — Invoice & Material Quotation",
+  "description": "Mobile-friendly Invoice Maker and Material List Quotation App for RN Enterprises (Electrical Solutions & CCTV Security Systems) with A4 PDF print support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
